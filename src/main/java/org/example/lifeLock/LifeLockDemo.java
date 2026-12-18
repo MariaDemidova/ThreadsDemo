@@ -37,7 +37,7 @@ public class LifeLockDemo {
 
         Person biba = new Person("Biba");
         Person boba = new Person("Boba");
-        //оба хотят в туалет
+
         biba.wantsToEnter = true;
         boba.wantsToEnter = true;
 
@@ -120,6 +120,5 @@ public class LifeLockDemo {
             me.wantsToEnter = false; //перестал претендовать
         }
     }
-
 }
 

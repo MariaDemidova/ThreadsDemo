@@ -4,8 +4,8 @@ public class DeadLockDemo {
     private static final Object lock1 = new Object();
     private static final Object lock2 = new Object();
 
-    public static void run() {
-        Thread thread1 = new Thread(()->{
+    public void run() {
+        Thread thread1 = new Thread(() -> {
             synchronized (lock1) {
                 System.out.println("Поток 1: захватил lock1");
                 try {
@@ -20,7 +20,7 @@ public class DeadLockDemo {
                 }
             }
         }, "Thread1");
-        Thread thread2 = new Thread(()->{
+        Thread thread2 = new Thread(() -> {
             synchronized (lock2) {
                 System.out.println("Поток 2: захватил lock2");
                 try {
@@ -41,7 +41,7 @@ public class DeadLockDemo {
             System.out.println(".......Проверка состояний потоков......");
             System.out.println(thread1.getName() + " состояние: " + thread1.getState());
             System.out.println(thread2.getName() + " состояние: " + thread2.getState());
-        }catch (InterruptedException e) {
+        } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
 
